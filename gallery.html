@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gallery</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Bright Steps Academy</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="about.html">About</a>
+    <a href="custom.html">Programs</a>
+</nav>
+
+<div class="container">
+    <h2>Gallery</h2>
+    <p>Photos of our activities.</p>
+
+    <!-- Daycare Items -->
+    <h3>Activity Options</h3>
+
+    <button onclick="addToCart('Art Supplies')">Add Art Supplies</button>
+    <button onclick="addToCart('Learning Kit')">Add Learning Kit</button>
+    <button onclick="addToCart('Snack Package')">Add Snack Package</button>
+    <button onclick="addToCart('Outdoor Play Kit')">Add Outdoor Play Kit</button>
+
+    <br><br>
+
+    <!-- Cart Buttons -->
+    <button onclick="viewCart()">View Cart</button>
+    <button onclick="clearCart()">Clear Cart</button>
+    <button onclick="processOrder()">Process Order</button>
+
+</div>
+
+<footer>
+    <p>© 2026 Bright Steps Academy</p>
+    <button onclick="subscribeMessage()">Subscribe</button>
+</footer>
+
+<script>
+function subscribeMessage() {
+    alert("Thank you for subscribing.");
+}
+
+// ✅ ADD TO CART
+function addToCart(item) {
+    let cart = sessionStorage.getItem("cart");
+
+    if (cart === null) {
+        cart = [];
+    } else {
+        cart = JSON.parse(cart);
+    }
+
+    cart.push(item);
+    sessionStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(item + " added to your selection.");
+}
+
+// ✅ VIEW CART
+function viewCart() {
+    let cart = JSON.parse(sessionStorage.getItem("cart"));
+
+    if (!cart || cart.length === 0) {
+        alert("No items selected yet.");
+    } else {
+        alert("Selected Items: " + cart.join(", "));
+    }
+}
+
+// ✅ CLEAR CART
+function clearCart() {
+    sessionStorage.clear();
+    alert("Selections cleared.");
+}
+
+// ✅ PROCESS ORDER
+function processOrder() {
+    sessionStorage.clear();
+    alert("Thank you! Your selections have been received.");
+}
+</script>
+
+</body>
+</html>
